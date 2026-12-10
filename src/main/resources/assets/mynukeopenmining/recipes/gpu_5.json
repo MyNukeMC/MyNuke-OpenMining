@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ARA",
+    "RXR",
+    "ARA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:diamond_block"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "X": {
+      "item": "mynukeopenmining:gpu_4"
+    }
+  },
+  "result": {
+    "item": "mynukeopenmining:gpu_5"
+  }
+}

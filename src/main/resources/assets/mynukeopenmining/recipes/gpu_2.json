@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ARA",
+    "RXR",
+    "ARA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "X": {
+      "item": "mynukeopenmining:gpu_1"
+    }
+  },
+  "result": {
+    "item": "mynukeopenmining:gpu_2"
+  }
+}

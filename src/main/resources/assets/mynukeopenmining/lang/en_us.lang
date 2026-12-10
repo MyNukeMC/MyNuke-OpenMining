@@ -1,0 +1,13 @@
+tile.mynukeopenmining.mining_rig.name=Mining Rig
+tile.mynukeopenmining.antenna.name=MyCoin Antenna
+item.mynukeopenmining.gpu_1.name=Graphics Card (Tier 1)
+item.mynukeopenmining.gpu_2.name=Graphics Card (Tier 2)
+item.mynukeopenmining.gpu_3.name=Graphics Card (Tier 3)
+item.mynukeopenmining.gpu_4.name=Graphics Card (Tier 4)
+item.mynukeopenmining.gpu_5.name=Graphics Card (Tier 5)
+itemGroup.mynukeopenmining=MyNuke OpenMining
+tooltip.mynukeopenmining.gpu.tier=Tier: %s
+tooltip.mynukeopenmining.gpu.rate=Income: %s MyCoin/min
+tooltip.mynukeopenmining.gpu.power=Power: %s units/tick
+tooltip.mynukeopenmining.gpu.noise=Noise: %s
+message.mynukeopenmining.owner_set=The antenna is now bound to you: purchases are charged to your MyCoin account.

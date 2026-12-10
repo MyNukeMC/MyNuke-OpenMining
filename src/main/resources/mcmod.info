@@ -1,0 +1,8 @@
+[{
+  "modid": "mynukeopenmining",
+  "name": "MyNuke OpenMining",
+  "description": "Майнинг MyCoin и магазин за MyCoin — аддон для OpenComputers.",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["MyNuke"]
+}]

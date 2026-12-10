@@ -1,0 +1,13 @@
+tile.mynukeopenmining.mining_rig.name=Майнинг риг
+tile.mynukeopenmining.antenna.name=Антенна MyCoin
+item.mynukeopenmining.gpu_1.name=Видеокарта (ур. 1)
+item.mynukeopenmining.gpu_2.name=Видеокарта (ур. 2)
+item.mynukeopenmining.gpu_3.name=Видеокарта (ур. 3)
+item.mynukeopenmining.gpu_4.name=Видеокарта (ур. 4)
+item.mynukeopenmining.gpu_5.name=Видеокарта (ур. 5)
+itemGroup.mynukeopenmining=MyNuke OpenMining
+tooltip.mynukeopenmining.gpu.tier=Уровень: %s
+tooltip.mynukeopenmining.gpu.rate=Доход: %s MyCoin/мин
+tooltip.mynukeopenmining.gpu.power=Потребление: %s ед./тик
+tooltip.mynukeopenmining.gpu.noise=Шум: %s
+message.mynukeopenmining.owner_set=Антенна привязана к вам: покупки будут списываться с вашего счёта MyCoin.

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "mynukeopenmining:blocks/mining_rig_top",
+    "bottom": "mynukeopenmining:blocks/mining_rig_top",
+    "side": "mynukeopenmining:blocks/mining_rig_side"
+  }
+}

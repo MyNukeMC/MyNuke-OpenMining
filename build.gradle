@@ -1,0 +1,45 @@
+buildscript {
+    repositories {
+        jcenter()
+        mavenCentral()
+        maven { name = "forge"; url = "https://maven.minecraftforge.net" }
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = "1.0.0"
+group = "ru.mynuke.openmining"
+archivesBaseName = "MyNukeOpenMining-1.12.2"
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava.options.encoding = 'UTF-8'
+
+minecraft {
+    version = "1.12.2-14.23.5.2860"
+    runDir = "run"
+    mappings = "stable_39"
+}
+
+repositories {
+    maven { name = "cil"; url = "https://maven.cil.li/" }
+}
+
+dependencies {
+    // API OpenComputers (проверьте актуальную версию на https://maven.cil.li/)
+    deobfCompile "li.cil.oc:OpenComputers:MC1.12.2-1.7.5.+:api"
+    // Для запуска в dev-среде положите jar OpenComputers в run/mods/
+}
+
+processResources {
+    inputs.property "version", project.version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
