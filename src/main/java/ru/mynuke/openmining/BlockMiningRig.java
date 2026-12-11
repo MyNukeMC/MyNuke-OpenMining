@@ -17,7 +17,7 @@ public class BlockMiningRig extends Block {
     public BlockMiningRig() {
         super(Material.IRON);
         setRegistryName(MyNukeOpenMining.MODID, "mining_rig");
-        setUnlocalizedName(MyNukeOpenMining.MODID + ".mining_rig");
+        setTranslationKey(MyNukeOpenMining.MODID + ".mining_rig");
         setCreativeTab(ModContent.TAB);
         setHardness(3.0F);
         setResistance(10.0F);

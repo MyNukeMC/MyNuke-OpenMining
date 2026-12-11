@@ -18,7 +18,7 @@ public class ItemGpu extends Item {
     public ItemGpu(int tier) {
         this.tier = tier;
         setRegistryName(MyNukeOpenMining.MODID, "gpu_" + tier);
-        setUnlocalizedName(MyNukeOpenMining.MODID + ".gpu_" + tier);
+        setTranslationKey(MyNukeOpenMining.MODID + ".gpu_" + tier);
         setCreativeTab(ModContent.TAB);
         setMaxStackSize(1);
     }

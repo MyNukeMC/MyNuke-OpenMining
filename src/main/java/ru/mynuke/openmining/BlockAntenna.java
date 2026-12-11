@@ -25,7 +25,7 @@ public class BlockAntenna extends Block {
     public BlockAntenna() {
         super(Material.IRON);
         setRegistryName(MyNukeOpenMining.MODID, "antenna");
-        setUnlocalizedName(MyNukeOpenMining.MODID + ".antenna");
+        setTranslationKey(MyNukeOpenMining.MODID + ".antenna");
         setCreativeTab(ModContent.TAB);
         setHardness(2.5F);
         setResistance(8.0F);

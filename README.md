@@ -3,7 +3,7 @@
 Аддон для **OpenComputers**: майнинг криптовалюты **MyCoin** и магазин ресурсов за неё.
 Работает на выделенных серверах и в одиночных/локальных мирах. Мод нужен и на сервере, и на клиентах.
 
-**Требования:** Minecraft 1.12.2, Forge 14.23.5.x, OpenComputers 1.7.5+.
+**Требования:** Minecraft 1.12.2, Forge 14.23.5.x , OpenComputers 1.7.5+.
 
 ## Как это работает
 
@@ -96,7 +96,15 @@ minecraft:dye@4=2|Лазурит
 
 ## Сборка
 
-1. JDK 8, Gradle 4.9 (для ForgeGradle 2.3).
-2. `gradle setupDecompWorkspace` → `gradle build`. Jar: `build/libs/`.
-3. Если координата OpenComputers в `build.gradle` не разрешается — проверьте версию на https://maven.cil.li/.
-4. Для запуска в dev-среде положите jar OpenComputers в `run/mods/`.
+Нужна только Java 8 (JDK). Gradle скачается сам через wrapper.
+
+```
+./gradlew build          # Linux/macOS
+gradlew.bat build        # Windows
+```
+
+Готовый мод: `build/libs/MyNukeOpenMining-1.12.2-1.0.0.jar`. Первая сборка долгая (скачивание Forge и декомпиляция Minecraft), нужен интернет.
+
+* API OpenComputers лежит в исходниках (`src/main/java/li/cil/oc/api`, лицензия MIT) и в jar не попадает.
+* Для запуска `./gradlew runClient` положите jar OpenComputers 1.7.5+ в `run/mods/`.
+* Если `JAVA_HOME` указывает не на Java 8, задайте его перед сборкой.

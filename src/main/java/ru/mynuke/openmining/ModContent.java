@@ -18,7 +18,7 @@ public class ModContent {
     // Порядок важен: TAB должна быть создана раньше блоков и предметов.
     public static final CreativeTabs TAB = new CreativeTabs(MyNukeOpenMining.MODID) {
         @Override
-        public ItemStack getTabIconItem() {
+        public ItemStack createIcon() {
             return new ItemStack(Item.getItemFromBlock(MINING_RIG));
         }
     };
