@@ -3,6 +3,9 @@ package ru.mynuke.openmining;
 import net.minecraftforge.common.config.Configuration;
 
 import java.io.File;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 
 public class ModConfig {
     public static final int GPU_TIERS = 5;
@@ -37,6 +40,30 @@ public class ModConfig {
     };
     public static String[] shopLines = DEFAULT_SHOP;
 
+    // Видеокарты OpenComputers в майнинг риге: имя предмета OC -> уровень карты в риге (1..5)
+    public static final String[] DEFAULT_OC_GPU = {
+            "graphicscard1=2", "graphicscard2=3", "graphicscard3=4", "apu1=3", "apu2=4"
+    };
+    public static boolean ocGpuEnabled = true;
+    public static Map<String, Integer> ocGpuTiers = parseTiers(DEFAULT_OC_GPU);
+
+    // Язык сообщений об ошибках API для компьютеров: en, ru, uk, de или fr
+    public static String apiLanguage = "en";
+
+    private static Map<String, Integer> parseTiers(String[] lines) {
+        Map<String, Integer> m = new HashMap<>();
+        for (String l : lines) {
+            try {
+                int eq = l.lastIndexOf('=');
+                String name = l.substring(0, eq).trim().toLowerCase(Locale.ROOT);
+                int t = Integer.parseInt(l.substring(eq + 1).trim());
+                if (!name.isEmpty() && t >= 1 && t <= GPU_TIERS) m.put(name, t);
+            } catch (Exception ignored) {
+            }
+        }
+        return m;
+    }
+
     private static double[] fit(double[] v, double[] def) {
         return (v != null && v.length == def.length) ? v : def;
     }
@@ -69,6 +96,14 @@ public class ModConfig {
                     "Постоянное потребление антенны в тик (без энергии антенна не работает)", 0.0, 1.0e6).getDouble();
             antennaOrderEnergy = c.get("antenna", "energyPerOrder", antennaOrderEnergy,
                     "Энергия, списываемая за один заказ (kriptoshop_buy)", 0.0, 1.0e6).getDouble();
+
+            apiLanguage = c.getString("apiLanguage", "general", apiLanguage,
+                    "Язык сообщений об ошибках для компьютеров OC: en, ru, uk, de или fr");
+            ocGpuEnabled = c.getBoolean("enabled", "compat", ocGpuEnabled,
+                    "Разрешить использовать видеокарты и APU из OpenComputers в майнинг риге");
+            ocGpuTiers = parseTiers(c.getStringList("ocGraphicsCards", "compat", DEFAULT_OC_GPU,
+                    "Соответствие: внутреннее имя предмета OC = уровень карты в риге (1..5).\n"
+                            + "Имя предмета в руке показывает команда /mycoin item"));
 
             maxBuyAmount = c.getInt("maxBuyAmount", "shop", maxBuyAmount, 1, 100000,
                     "Максимум штук за один вызов kriptoshop_buy");

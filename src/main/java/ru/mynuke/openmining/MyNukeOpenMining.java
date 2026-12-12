@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = MyNukeOpenMining.MODID, name = "MyNuke OpenMining", version = "1.0.0",
+@Mod(modid = MyNukeOpenMining.MODID, name = "MyNuke OpenMining", version = "1.1.1",
         acceptedMinecraftVersions = "[1.12.2]",
         dependencies = "required-after:opencomputers")
 public class MyNukeOpenMining {
@@ -27,6 +27,9 @@ public class MyNukeOpenMining {
     @Mod.EventHandler
     public void init(FMLInitializationEvent e) {
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
+        if (e.getSide().isClient()) {
+            ManualClient.register(); // статьи в руководстве OpenComputers
+        }
     }
 
     @Mod.EventHandler

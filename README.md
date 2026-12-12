@@ -31,13 +31,38 @@
 
 Рецепты (ванильные ингредиенты, можно переопределить): `assets/mynukeopenmining/recipes/`.
 
+## Видеокарты OpenComputers
+
+В риг можно ставить обычные видеокарты и APU из OpenComputers. По умолчанию они работают как карты MyNuke такого уровня (настраивается в `config`, раздел `compat`):
+
+| Предмет OC (внутреннее имя) | Уровень в риге |
+|---|---|
+| Видеокарта ур. 1 (`graphicscard1`) | 2 |
+| Видеокарта ур. 2 (`graphicscard2`) | 3 |
+| Видеокарта ур. 3 (`graphicscard3`) | 4 |
+| APU (`apu1`, `apu2`) | 3, 4 |
+
+Подсказка на карте OC показывает, какому уровню она равна. Внутреннее имя предмета в руке показывает команда `/mycoin item`. Выключить совместимость можно параметром `compat.enabled`. В `mining_status().cards` у каждой карты есть поля `name` и `source` (`mynuke` / `opencomputers`).
+
+## Руководство OpenComputers
+
+Мод добавляет вкладку «MyNuke OpenMining» в игровое руководство OpenComputers (книга Manual) со статьями: риг, антенна, видеокарты, экономика, API. Файлы: `assets/mynukeopenmining/doc/<язык>/mynuke/*.md` (`ru_ru`, `en_us`, `uk_ua`, `de_de`, `fr_fr`; запасной язык — `en_us`). Если зажать Shift и нажать ПКМ по блоку с книгой в руке, откроется статья о нём.
+
+## Перевод
+
+Интерфейс, подсказки, команды чата и руководство OpenComputers переведены на **5 языков**: русский (`ru_RU`), английский (`en_US`), украинский (`uk_UA`), немецкий (`de_DE`), французский (`fr_FR`). Язык выбирается автоматически по настройке игры, запасной язык — английский.
+
+Файлы: `assets/mynukeopenmining/lang/*.lang` (имена вида `ru_RU.lang`, регистр важен) и `assets/mynukeopenmining/doc/<язык>/mynuke/*.md` (папки в нижнем регистре: `ru_ru`). Чтобы добавить ещё один язык, скопируйте `en_US.lang` и папку `doc/en_us` под новым кодом.
+
+Сообщения об ошибках API для компьютеров выбираются в конфиге: `general.apiLanguage = en | ru | uk | de | fr` (по умолчанию `en`).
+
 ## API: майнинг риг (`component.mining_rig`)
 
 | Метод | Описание |
 |---|---|
 | `mining_start(ник)` | Запустить майнинг на счёт игрока. Нужна хотя бы 1 карта. Игрок должен быть онлайн или хотя бы раз заходить на сервер/в мир. |
 | `mining_stop()` | Остановить майнинг. Возвращает `true`, если он был запущен. |
-| `mining_status()` | Таблица: `running`, `player`, `powered`, `cardCount`, `powerPerTick`, `noise`, `coinsPerMinute`, `cards[]` (`slot`, `tier`, `coinsPerMinute`, `powerPerTick`, `noise`). |
+| `mining_status()` | Таблица: `running`, `player`, `powered`, `cardCount`, `powerPerTick`, `noise`, `coinsPerMinute`, `cards[]` (`slot`, `name`, `source`, `tier`, `coinsPerMinute`, `powerPerTick`, `noise`). |
 | `mybalance([ник])` | Баланс MyCoin игрока (без ника — текущего майнера). |
 
 При ошибках методы возвращают `nil, "сообщение"` (на английском).
@@ -81,6 +106,8 @@ print(ant.kriptoshop_buy(12, 5))          -- купить 5 шт. товара �
 ## Конфигурация (`config/mynukeopenmining.cfg`)
 
 * `gpu` — доход, энергия и шум для 5 уровней карт.
+* `general` — язык сообщений API (en, ru, uk, de, fr).
+* `compat` — видеокарты OpenComputers.
 * `mining` — шум (вкл/громкость), размер энергобуфера рига.
 * `antenna` — буфер, постоянное потребление, энергия за заказ.
 * `shop` — `maxBuyAmount` и список товаров `items`.
@@ -103,7 +130,7 @@ minecraft:dye@4=2|Лазурит
 gradlew.bat build        # Windows
 ```
 
-Готовый мод: `build/libs/MyNukeOpenMining-1.12.2-1.0.0.jar`. Первая сборка долгая (скачивание Forge и декомпиляция Minecraft), нужен интернет.
+Готовый мод: `build/libs/MyNukeOpenMining-1.12.2-1.1.1.jar`. Первая сборка долгая (скачивание Forge и декомпиляция Minecraft), нужен интернет.
 
 * API OpenComputers лежит в исходниках (`src/main/java/li/cil/oc/api`, лицензия MIT) и в jar не попадает.
 * Для запуска `./gradlew runClient` положите jar OpenComputers 1.7.5+ в `run/mods/`.

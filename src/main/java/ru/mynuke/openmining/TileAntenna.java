@@ -107,7 +107,7 @@ public class TileAntenna extends TileOCBase {
 
     @Callback(doc = "function():table -- Список товаров: [номер] = {id, name, item, meta, price}.")
     public Object[] kriptoshop_list(Context context, Arguments args) {
-        if (!online) return fail("antenna has no power");
+        if (!online) return fail(Msg.t("no_power"));
         Map<Object, Object> list = new LinkedHashMap<>();
         for (Shop.Entry e : Shop.all()) {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -125,18 +125,18 @@ public class TileAntenna extends TileOCBase {
     public Object[] kriptoshop_buy(Context context, Arguments args) {
         int id = args.checkInteger(0);
         int count = args.checkInteger(1);
-        if (!online) return fail("antenna has no power");
-        if (count < 1 || count > ModConfig.maxBuyAmount) return fail("count must be 1.." + ModConfig.maxBuyAmount);
+        if (!online) return fail(Msg.t("no_power"));
+        if (count < 1 || count > ModConfig.maxBuyAmount) return fail(Msg.t("bad_count", ModConfig.maxBuyAmount));
         Shop.Entry e = Shop.get(id);
-        if (e == null) return fail("no such item: " + id);
-        if (ownerId == null) return fail("antenna has no owner (right-click it to claim)");
+        if (e == null) return fail(Msg.t("no_item", id));
+        if (ownerId == null) return fail(Msg.t("no_owner"));
         CoinData d = CoinData.get();
-        if (d == null) return fail("server not available");
+        if (d == null) return fail(Msg.t("server_unavailable"));
 
         long cost = e.priceMilli * count;
         long have = d.getBalance(ownerId);
         if (have < cost) {
-            return fail("insufficient funds: need " + CoinData.fmt(cost) + ", have " + CoinData.fmt(have));
+            return fail(Msg.t("funds", CoinData.fmt(cost), CoinData.fmt(have)));
         }
 
         // Проверка места на копии инвентаря
@@ -147,11 +147,11 @@ public class TileAntenna extends TileOCBase {
             int n = Math.min(left, e.stack.getMaxStackSize());
             ItemStack s = e.stack.copy();
             s.setCount(n);
-            if (!ItemHandlerHelper.insertItem(tmp, s, false).isEmpty()) return fail("not enough space in antenna inventory");
+            if (!ItemHandlerHelper.insertItem(tmp, s, false).isEmpty()) return fail(Msg.t("no_space"));
             left -= n;
         }
 
-        if (!((Connector) node).tryChangeBuffer(-ModConfig.antennaOrderEnergy)) return fail("not enough energy for the order");
+        if (!((Connector) node).tryChangeBuffer(-ModConfig.antennaOrderEnergy)) return fail(Msg.t("no_energy_order"));
 
         d.withdraw(ownerId, cost);
         left = count;

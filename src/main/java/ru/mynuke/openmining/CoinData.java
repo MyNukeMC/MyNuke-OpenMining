@@ -103,14 +103,14 @@ public class CoinData extends WorldSavedData {
     /** Общая реализация API mybalance([ник]) для рига и антенны. */
     public static Object[] balanceCall(String nick, UUID defId) {
         CoinData d = get();
-        if (d == null) return new Object[]{null, "server not available"};
+        if (d == null) return new Object[]{null, Msg.t("server_unavailable")};
         UUID id;
         if (nick == null || nick.isEmpty()) {
-            if (defId == null) return new Object[]{null, "nick required"};
+            if (defId == null) return new Object[]{null, Msg.t("nick_required")};
             id = defId;
         } else {
             GameProfile p = resolve(nick);
-            if (p == null) return new Object[]{null, "player not found: " + nick};
+            if (p == null) return new Object[]{null, Msg.t("player_not_found", nick)};
             id = p.getId();
             d.remember(id, p.getName());
         }

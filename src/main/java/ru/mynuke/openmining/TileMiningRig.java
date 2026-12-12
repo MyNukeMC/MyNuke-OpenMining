@@ -41,7 +41,7 @@ public class TileMiningRig extends TileOCBase {
     public final ItemStackHandler cards = new ItemStackHandler(SLOTS) {
         @Override
         public net.minecraft.item.ItemStack insertItem(int slot, net.minecraft.item.ItemStack stack, boolean simulate) {
-            if (!(stack.getItem() instanceof ItemGpu)) return stack;
+            if (GpuInfo.tierOf(stack) == 0) return stack;
             return super.insertItem(slot, stack, simulate);
         }
 
@@ -74,8 +74,9 @@ public class TileMiningRig extends TileOCBase {
         noise = 0;
         for (int i = 0; i < SLOTS; i++) {
             ItemStack s = cards.getStackInSlot(i);
-            if (s.getItem() instanceof ItemGpu) {
-                int idx = ((ItemGpu) s.getItem()).tier - 1;
+            int tier = GpuInfo.tierOf(s);
+            if (tier > 0) {
+                int idx = tier - 1;
                 cardCount++;
                 ratePerTick += ModConfig.gpuCoinsPerMinute[idx] * CoinData.UNIT / 1200.0;
                 powerPerTick += ModConfig.gpuPower[idx];
@@ -134,9 +135,9 @@ public class TileMiningRig extends TileOCBase {
     public Object[] mining_start(Context context, Arguments args) {
         String nick = args.checkString(0);
         ensureStats();
-        if (cardCount == 0) return new Object[]{null, "no graphics cards installed"};
+        if (cardCount == 0) return new Object[]{null, Msg.t("no_cards")};
         GameProfile p = CoinData.resolve(nick);
-        if (p == null) return new Object[]{null, "player not found: " + nick};
+        if (p == null) return new Object[]{null, Msg.t("player_not_found", nick)};
         if (running) flush();
         minerId = p.getId();
         minerName = p.getName();
@@ -158,7 +159,7 @@ public class TileMiningRig extends TileOCBase {
         return new Object[]{was};
     }
 
-    @Callback(doc = "function():table -- Статус: running, player, powered, cardCount, powerPerTick, noise, coinsPerMinute, cards{slot,tier,coinsPerMinute,powerPerTick,noise}.")
+    @Callback(doc = "function():table -- Статус: running, player, powered, cardCount, powerPerTick, noise, coinsPerMinute, cards{slot,name,source,tier,coinsPerMinute,powerPerTick,noise}.")
     public Object[] mining_status(Context context, Arguments args) {
         ensureStats();
         Map<String, Object> st = new LinkedHashMap<>();
@@ -173,10 +174,12 @@ public class TileMiningRig extends TileOCBase {
         int n = 0;
         for (int i = 0; i < SLOTS; i++) {
             ItemStack s = cards.getStackInSlot(i);
-            if (!(s.getItem() instanceof ItemGpu)) continue;
-            int tier = ((ItemGpu) s.getItem()).tier;
+            int tier = GpuInfo.tierOf(s);
+            if (tier == 0) continue;
             Map<String, Object> c = new LinkedHashMap<>();
             c.put("slot", i + 1);
+            c.put("name", s.getDisplayName());
+            c.put("source", GpuInfo.isOwn(s) ? "mynuke" : "opencomputers");
             c.put("tier", tier);
             c.put("coinsPerMinute", ModConfig.gpuCoinsPerMinute[tier - 1]);
             c.put("powerPerTick", ModConfig.gpuPower[tier - 1]);
